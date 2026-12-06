@@ -19,10 +19,19 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function CVPage() {
-  const { profile, contact, education, employment, publications, achievements, academicProfiles } =
-    portfolioData;
+  const {
+    profile,
+    contact,
+    education,
+    employment,
+    publications,
+    conferenceAbstracts,
+    achievements,
+    academicProfiles,
+  } = portfolioData;
 
   const sortedPubs = [...publications].sort((a, b) => b.year - a.year);
+  const sortedAbstracts = [...conferenceAbstracts].sort((a, b) => b.year - a.year);
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12 text-sm print:py-4">
@@ -136,6 +145,39 @@ export default function CVPage() {
           ))}
         </ol>
       </Section>
+
+      {/* Conference abstracts */}
+      {sortedAbstracts.length > 0 && (
+        <Section title="Conference Abstracts">
+          <ol className="list-decimal space-y-4 pl-4">
+            {sortedAbstracts.map((abs) => (
+              <li key={abs.doi ?? abs.title} className="text-foreground/80">
+                <span className="text-foreground/50">{abs.authors}. </span>
+                <span className="font-medium text-foreground">{abs.title}. </span>
+                <span>
+                  {abs.conference}
+                  {abs.presentation ? `, ${abs.presentation}` : ""}.{" "}
+                </span>
+                {abs.journal && (
+                  <>
+                    <span className="italic">{abs.journal}</span>{" "}
+                  </>
+                )}
+                {abs.year}
+                {abs.citation ? `;${abs.citation}` : ""}.
+                {abs.doi && (
+                  <span className="ml-1 text-xs text-primary">
+                    doi:{" "}
+                    <a href={abs.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                      {abs.doi}
+                    </a>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
     </div>
   );
 }
