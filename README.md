@@ -5,7 +5,7 @@ Personal academic portfolio for **Dr. Minh Trương Công**, Medical Oncologist 
 ## Features
 
 - **Research Interests** — Thoracic oncology, breast oncology, real-world evidence
-- **Publications** — 9 peer-reviewed publications (2021–2026) with DOI links, author list highlighting, and tag filtering
+- **Publications** — 9 peer-reviewed publications (2021–2026) with DOI links, author list highlighting, and tag filtering; conference abstracts (e.g. WCLC) listed in a separate section
 - **Achievements** — ASCO ICRS Award, TLCS Research Investigator Award
 - **Academic Profiles** — ORCID and Google Scholar integration
 - **CV Page** — Print-optimized CV at `/cv`
