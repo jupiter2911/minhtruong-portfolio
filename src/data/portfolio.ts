@@ -133,6 +133,18 @@ export const portfolioData = {
   publications: [
     {
       title:
+        "First-Line Afatinib starting dose of 30 mg versus 40 mg in advanced non-small cell lung cancer with uncommon EGFR mutations: A retrospective comparative study from Vietnam",
+      journal: "J Oncol Pharm Pract",
+      year: 2026,
+      authors:
+        "Anh Tuan Nguyen, Thanh Ha Vu, Hoa Thai Thi Nguyen, To Van Ta, Minh Cong Truong",
+      note: "Co-author",
+      doi: "10.1177/10781552261509992",
+      link: "https://doi.org/10.1177/10781552261509992",
+      tags: ["NSCLC", "EGFR", "Uncommon Mutations", "Afatinib"],
+    },
+    {
+      title:
         "Optimizing afatinib dosage: enhancing treatment outcomes and minimizing toxicities in advanced EGFR-mutated non-small cell lung cancer patients in Vietnam",
       journal: "Ther Adv Med Oncol",
       year: 2025,
