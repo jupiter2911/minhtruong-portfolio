@@ -9,6 +9,20 @@ export interface Publication {
   doi?: string;
 }
 
+export interface ConferenceAbstract {
+  title: string;
+  conference: string;
+  presentation?: string;
+  journal?: string;
+  citation?: string;
+  year: number;
+  authors: string;
+  link?: string;
+  note?: string;
+  tags?: string[];
+  doi?: string;
+}
+
 export interface Achievement {
   title: string;
   year: string;
@@ -239,7 +253,25 @@ export const portfolioData = {
       link: "https://doi.org/10.31557/apjcp.2021.22.3.853",
       tags: ["Cervical Cancer", "Chemoradiation", "FIGO 2018"],
     },
-  ],
+  ] as Publication[],
+
+  conferenceAbstracts: [
+    {
+      title:
+        "Real-World Outcomes in Non-EGFR/ALK Mutated Non-Small Cell Lung Cancer With Oncogenic Driver Mutations",
+      conference: "IASLC World Conference on Lung Cancer (WCLC) 2026",
+      presentation: "ePoster EP11.34",
+      journal: "J Thorac Oncol",
+      citation: "21(10 Suppl 1):105934",
+      year: 2026,
+      authors:
+        "R. Needleman, M.C. Truong, A. Thai, T.V. Nguyen, T.X. Bui, K.H. Do, K.K. Nguyen, E. Malsem, H.T.T. Nguyen, F. Atashrazm, S. Parakh",
+      note: "Co-author",
+      doi: "10.1016/j.jtho.2026.105934",
+      link: "https://doi.org/10.1016/j.jtho.2026.105934",
+      tags: ["NSCLC", "Oncogenic Drivers", "Real-World Evidence"],
+    },
+  ] as ConferenceAbstract[],
 
   achievements: [
     {

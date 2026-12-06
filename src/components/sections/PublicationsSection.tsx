@@ -31,19 +31,28 @@ function highlightAuthor(authors: string, keyword: string) {
 const ALL_TAG = "All";
 
 export default function PublicationsSection() {
-  const { publications, profile } = portfolioData;
+  const { publications, conferenceAbstracts, profile } = portfolioData;
   const [activeTag, setActiveTag] = useState(ALL_TAG);
 
   const allTags = useMemo(() => {
     const tags = new Set<string>();
     publications.forEach((p) => p.tags?.forEach((t) => tags.add(t)));
+    conferenceAbstracts.forEach((a) => a.tags?.forEach((t) => tags.add(t)));
     return [ALL_TAG, ...Array.from(tags).sort()];
-  }, [publications]);
+  }, [publications, conferenceAbstracts]);
 
   const filtered = useMemo(() => {
     if (activeTag === ALL_TAG) return publications;
     return publications.filter((p) => p.tags?.includes(activeTag));
   }, [activeTag, publications]);
+
+  const filteredAbstracts = useMemo(() => {
+    const list =
+      activeTag === ALL_TAG
+        ? conferenceAbstracts
+        : conferenceAbstracts.filter((a) => a.tags?.includes(activeTag));
+    return [...list].sort((a, b) => b.year - a.year);
+  }, [activeTag, conferenceAbstracts]);
 
   const years = [...new Set(filtered.map((p) => p.year))].sort(
     (a, b) => b - a
@@ -161,7 +170,109 @@ export default function PublicationsSection() {
           </div>
         ))}
 
-        {filtered.length === 0 && (
+        {filteredAbstracts.length > 0 && (
+          <div className="mt-14">
+            <h3 className="mb-1 text-xl font-bold text-foreground">
+              Conference Abstracts
+            </h3>
+            <p className="mb-6 text-xs text-foreground/50">
+              Abstracts presented at international congresses and published in
+              journal supplements. Listed separately from peer-reviewed
+              articles.
+            </p>
+            <div className="space-y-4">
+              {filteredAbstracts.map((abs) => (
+                <div
+                  key={abs.doi ?? abs.title}
+                  className="rounded-lg border border-dashed border-foreground/15 bg-surface p-5 shadow-sm transition-shadow hover:shadow-md"
+                >
+                  {/* Title */}
+                  <div className="flex items-start justify-between gap-3">
+                    <h4 className="text-sm font-semibold leading-snug text-foreground sm:text-base">
+                      {abs.link ? (
+                        <a
+                          href={abs.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-primary hover:underline"
+                        >
+                          {abs.title}
+                        </a>
+                      ) : (
+                        abs.title
+                      )}
+                    </h4>
+                    {abs.link && (
+                      <a
+                        href={abs.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-0.5 shrink-0 text-foreground/40 transition-colors hover:text-primary"
+                        aria-label="Open abstract"
+                      >
+                        <ExternalLink size={14} />
+                      </a>
+                    )}
+                  </div>
+
+                  {/* Conference + presentation + note */}
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-foreground/60">
+                    <span className="rounded bg-foreground/10 px-1.5 py-0.5 font-medium text-foreground/70">
+                      Abstract
+                    </span>
+                    <span className="font-medium">{abs.conference}</span>
+                    {abs.presentation && (
+                      <>
+                        <span>·</span>
+                        <span>{abs.presentation}</span>
+                      </>
+                    )}
+                    {abs.note && (
+                      <>
+                        <span>·</span>
+                        <span className="rounded bg-primary/10 px-1.5 py-0.5 font-medium text-primary">
+                          {abs.note}
+                        </span>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Journal supplement citation */}
+                  {abs.journal && (
+                    <p className="mt-1 text-xs text-foreground/60">
+                      <span className="italic">{abs.journal}</span>
+                      {" "}
+                      {abs.year}
+                      {abs.citation ? `;${abs.citation}` : ""}
+                    </p>
+                  )}
+
+                  {/* Authors */}
+                  <p className="mt-2 text-xs leading-relaxed text-foreground/60">
+                    {highlightAuthor(abs.authors, profile.authorKeyword)}
+                  </p>
+
+                  {/* DOI badge + tags */}
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {abs.doi && abs.link && (
+                      <DOIBadge doi={abs.doi} href={abs.link} />
+                    )}
+                    {abs.tags?.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-foreground/5 px-2 py-0.5 text-xs text-foreground/50"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {filtered.length === 0 && filteredAbstracts.length === 0 && (
           <p className="text-center text-foreground/50">
             No publications found for this filter.
           </p>
